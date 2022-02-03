@@ -5,9 +5,11 @@
  * )
  */
 
+```
 /**
  * @OA\PathItem(path="/api")
  */
+```
 
  /**
  * @OA\Put(
