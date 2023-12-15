@@ -1,1 +1,1 @@
-[el saido](https://www.youtube.com/watch?v=BbeeuzU5Qc8) says: "the world has been dominated by the saidus kadriosus"
+ 
