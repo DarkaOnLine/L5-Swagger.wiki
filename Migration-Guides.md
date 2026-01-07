@@ -330,6 +330,7 @@ If you encounter issues during migration:
 - Review [swagger-php examples](https://github.com/zircote/swagger-php/tree/master/docs/examples)
 - Open an issue on [GitHub](https://github.com/DarkaOnLine/L5-Swagger/issues)
 
+***
 
 Migrate from <7.0 to 8.0
 ============
