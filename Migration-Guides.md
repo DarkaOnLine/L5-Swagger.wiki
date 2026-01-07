@@ -322,7 +322,6 @@ use OpenApi\Attributes as OA;
 - [swagger-php Attributes Guide](https://zircote.github.io/swagger-php/guide/attributes.html)
 - [swagger-php Migration Guide](https://zircote.github.io/swagger-php/guide/migrating-to-v4.html)
 - [OpenAPI 3.0 Specification](https://swagger.io/specification/)
-- [L5-Swagger Wiki](https://github.com/DarkaOnLine/L5-Swagger/wiki)
 
 ## Need Help?
 
