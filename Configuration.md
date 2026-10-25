@@ -7,7 +7,7 @@ L5-Swagger reads its settings from `config/l5-swagger.php`. To get a copy of tha
 php artisan vendor:publish --provider "L5Swagger\L5SwaggerServiceProvider"
 ```
 
-Many options can also be set through an environment variable. Where one exists, the option's description names it.
+Many options can also be set through an environment variable. Where one exists, it is marked with :gear: in the option's description.
 
 ## Structure
 
@@ -61,11 +61,11 @@ These are set per entry under `documentations`.
 |:--|:--|:--|
 | `api.title` | `L5 Swagger UI` | Title of the Swagger UI page, and the name of this documentation in the UI's selector. |
 | `routes.api` | `api/documentation` | Path of the Swagger UI page. |
-| `paths.use_absolute_path` | `true` | Whether the UI links its assets and the documentation file with full URLs. Environment variable: `L5_SWAGGER_USE_ABSOLUTE_PATH`. |
-| `paths.swagger_ui_assets_path` | `vendor/swagger-api/swagger-ui/dist/` | Directory of the Swagger UI assets, relative to the project root. Environment variable: `L5_SWAGGER_UI_ASSETS_PATH`. |
+| `paths.use_absolute_path` | `true` | Whether the UI links its assets and the documentation file with full URLs.<br>:gear: `L5_SWAGGER_USE_ABSOLUTE_PATH` |
+| `paths.swagger_ui_assets_path` | `vendor/swagger-api/swagger-ui/dist/` | Directory of the Swagger UI assets, relative to the project root.<br>:gear: `L5_SWAGGER_UI_ASSETS_PATH` |
 | `paths.docs_json` | `api-docs.json` | File name of the generated JSON file. |
 | `paths.docs_yaml` | `api-docs.yaml` | File name of the YAML copy. |
-| `paths.format_to_use_for_docs` | `json` | Which file the UI loads: `json` or `yaml`. `yaml` also needs `generate_yaml_copy`, as the YAML file is only written then. Environment variable: `L5_FORMAT_TO_USE_FOR_DOCS`. |
+| `paths.format_to_use_for_docs` | `json` | Which file the UI loads: `json` or `yaml`. `yaml` also needs `generate_yaml_copy`, as the YAML file is only written then.<br>:gear: `L5_FORMAT_TO_USE_FOR_DOCS` |
 | `paths.annotations` | `[base_path('app')]` | Directories that are scanned for attributes. |
 
 ## Shared options
@@ -92,7 +92,7 @@ The middleware lists are empty by default, so the documentation is public. To re
 |:--|:--|:--|
 | `paths.docs` | `storage_path('api-docs')` | Directory the generated files are written to. It is created if it does not exist. |
 | `paths.views` | `base_path('resources/views/vendor/l5-swagger')` | Where `vendor:publish` copies the views to. |
-| `paths.base` | `null` | If set, added to the document as a server URL. Environment variable: `L5_SWAGGER_BASE_PATH`. |
+| `paths.base` | `null` | If set, added to the document as a server URL.<br>:gear: `L5_SWAGGER_BASE_PATH` |
 | `paths.excludes` | `[]` | Deprecated, use `scanOptions.exclude`. |
 
 ### Scan options
@@ -101,7 +101,7 @@ These are set under `scanOptions`, and configure how swagger-php scans the sourc
 
 | Option | Default | Description |
 |:--|:--|:--|
-| `open_api_spec_version` | `3.0.0` | OpenAPI version of the generated document, for example `3.1.0`. Environment variable: `L5_SWAGGER_OPEN_API_SPEC_VERSION`. |
+| `open_api_spec_version` | `3.0.0` | OpenAPI version of the generated document, for example `3.1.0`.<br>:gear: `L5_SWAGGER_OPEN_API_SPEC_VERSION` |
 | `pattern` | `*.php` | File name pattern of the files to scan. |
 | `exclude` | `[]` | Directories to leave out of the scan. If not empty, it replaces `paths.excludes`. |
 | `processors` | `[]` | Additional processors, see below. |
@@ -133,9 +133,9 @@ The published config has commented-out examples for an API key, OAuth2, Passport
 
 | Option | Default | Description |
 |:--|:--|:--|
-| `generate_always` | `false` | Generate the documentation on every request to the `docs` route. Useful during development; in production it logs a warning, as it slows down each request. Environment variable: `L5_SWAGGER_GENERATE_ALWAYS`. |
-| `generate_yaml_copy` | `false` | Also write a YAML copy of the JSON file. Environment variable: `L5_SWAGGER_GENERATE_YAML_COPY`. |
-| `constants` | `['L5_SWAGGER_CONST_HOST' => ...]` | PHP constants defined before the scan, so attributes can use them. A constant that is already defined keeps its value. Environment variable: `L5_SWAGGER_CONST_HOST`. |
+| `generate_always` | `false` | Generate the documentation on every request to the `docs` route. Useful during development; in production it logs a warning, as it slows down each request.<br>:gear: `L5_SWAGGER_GENERATE_ALWAYS` |
+| `generate_yaml_copy` | `false` | Also write a YAML copy of the JSON file.<br>:gear: `L5_SWAGGER_GENERATE_YAML_COPY` |
+| `constants` | `['L5_SWAGGER_CONST_HOST' => ...]` | PHP constants defined before the scan, so attributes can use them. A constant that is already defined keeps its value.<br>:gear: `L5_SWAGGER_CONST_HOST` |
 
 ### Swagger UI
 
@@ -143,17 +143,17 @@ The published config has commented-out examples for an API key, OAuth2, Passport
 |:--|:--|:--|
 | `proxy` | `false` | IP address, or list of addresses, of trusted proxies, for example an AWS load balancer. |
 | `additional_config_url` | `null` | URL of an external Swagger UI configuration, see the [configs plugin](https://github.com/swagger-api/swagger-ui#configs-plugin). It has to start with `http://` or `https://`, any other value is ignored with a warning in the log. |
-| `operations_sort` | `null` | Sort the operations by path (`alpha`) or by HTTP method (`method`). By default, they are listed in the order of the document. Environment variable: `L5_SWAGGER_OPERATIONS_SORT`. |
+| `operations_sort` | `null` | Sort the operations by path (`alpha`) or by HTTP method (`method`). By default, they are listed in the order of the document.<br>:gear: `L5_SWAGGER_OPERATIONS_SORT` |
 | `validator_url` | `null` | Validator URL for the UI. `null` turns validation off. |
 
 The display and authorization settings are set under `ui`:
 
 | Option | Default | Description |
 |:--|:--|:--|
-| `display.dark_mode` | `false` | Show the UI in dark mode. Environment variable: `L5_SWAGGER_UI_DARK_MODE`. |
-| `display.doc_expansion` | `none` | What is expanded when the page loads: `list` (the tags), `full` (tags and operations) or `none`. Environment variable: `L5_SWAGGER_UI_DOC_EXPANSION`. |
-| `display.filter` | `true` | Show a box to filter the operations by tag. Environment variable: `L5_SWAGGER_UI_FILTERS`. |
-| `authorization.persist_authorization` | `false` | Keep the authorization data when the browser is closed or the page reloads. Environment variable: `L5_SWAGGER_UI_PERSIST_AUTHORIZATION`. |
+| `display.dark_mode` | `false` | Show the UI in dark mode.<br>:gear: `L5_SWAGGER_UI_DARK_MODE` |
+| `display.doc_expansion` | `none` | What is expanded when the page loads: `list` (the tags), `full` (tags and operations) or `none`.<br>:gear: `L5_SWAGGER_UI_DOC_EXPANSION` |
+| `display.filter` | `true` | Show a box to filter the operations by tag.<br>:gear: `L5_SWAGGER_UI_FILTERS` |
+| `authorization.persist_authorization` | `false` | Keep the authorization data when the browser is closed or the page reloads.<br>:gear: `L5_SWAGGER_UI_PERSIST_AUTHORIZATION` |
 
 `ui.authorization.oauth2.use_pkce_with_authorization_code_grant`, default `false`, adds PKCE to the OAuth2 authorization code flow. It only applies if a scheme in `securityDefinitions.securitySchemes` has the type `oauth2`.
 
