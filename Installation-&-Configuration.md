@@ -1,56 +1,53 @@
-
 Installation
 ============
 
- Laravel          | Swagger UI| OpenAPI Spec compatibility | L5-Swagger
-:-----------------|:----------|:---------------------------|:----------
- 7.x, 8.x 9.x 10.x and 11.x | 3         | 3.0                        | `composer require "darkaonline/l5-swagger"`<br><br>Multi API documentation support<br>[See changes](https://github.com/DarkaOnLine/L5-Swagger/wiki/Change-Log)<br>[See migration instructions](https://github.com/DarkaOnLine/L5-Swagger/wiki/Migration-Guides)
- 7.x              | 3         | 3.0, 2.0                   | `composer require "darkaonline/l5-swagger:7.*"`<br><br>:warning: !!! run `composer require 'zircote/swagger-php:2.*'` if you need old **@SWG (SWAGGER annotations)** support. !!!
- 6.0.x            | 3         | 3.0, 2.0                   | `composer require "darkaonline/l5-swagger:6.*"`<br><br>:warning: !!! run `composer require 'zircote/swagger-php:2.*'` if you need old **@SWG (SWAGGER annotations)** support. !!!
- 5.8.x            | 3         | 3.0, 2.0                   | `composer require "darkaonline/l5-swagger:5.8.*"`<br><br>:warning: !!! run `composer require 'zircote/swagger-php:2.*'` if you need old **@SWG (SWAGGER annotations)** support. !!!
- 5.7.x OR 5.6.x   | 3         | 3.0, 2.0                   | `composer require "darkaonline/l5-swagger:5.7.*"`<br><br>:warning: !!! run `composer require 'zircote/swagger-php:2.*'` if you need old **@SWG (SWAGGER annotations)** support. !!!
- 5.6.x            | 3         | 2.0                        | `composer require "darkaonline/l5-swagger:5.6.*"`
- 5.5.x            | 3         | 2.0                        | `composer require "darkaonline/l5-swagger:5.5.*"`
- 5.4.x            | 3         | 2.0                        | `composer require "darkaonline/l5-swagger:5.4.*"`
- 5.4.x            | 2.2       | 1.1, 1.2, 2.0              | `composer require "darkaonline/l5-swagger:~4.0"`
- 5.3.x            | 2.2       | 1.1, 1.2, 2.0              | `composer require "darkaonline/l5-swagger:~3.0"`
- 5.2.x            | 2.2       | 1.1, 1.2, 2.0              | `composer require "darkaonline/l5-swagger:~3.0"`
- 5.1.x            | 2.2       | 1.1, 1.2, 2.0              | `composer require "darkaonline/l5-swagger:~3.0"`
-
-For Laravel >=5.5, no need to manually add `L5SwaggerServiceProvider` into the config. It uses a package auto-discovery feature. Skip this if you are on >=5.5, if not:
-
-Open your `AppServiceProvider` (located in `app/Providers`) and add this line in `register` function
-```php
-$this->app->register(\L5Swagger\L5SwaggerServiceProvider::class);
-```
-or open your `config/app.php` and add this line in `providers` section
-```php
-L5Swagger\L5SwaggerServiceProvider::class,
-```
-
-You can access your documentation at `/api/documentation` endpoint.
-
-## Swagger/OpenApi annotations and generating documentation
-In order to generate the Swagger/OpenApi documentation for your API, Swagger offers a set of annotations to declare and manipulate the output. These annotations can be added to your controller, model, or even a separate file. An example of [OpenApi annotations can be found here](https://github.com/DarkaOnLine/L5-Swagger/blob/master/tests/storage/annotations/OpenApi/L5SwaggerAnnotationsExampleInfo.php). For more info check out Swagger's ["pet store" example](https://github.com/zircote/swagger-php/tree/master/Examples/petstore-3.0) or the [Swagger OpenApi Specification](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md).
-
-### **After the annotations have been added you can run `php artisan l5-swagger:generate` to generate the documentation.**
-
- Alternatively, you can set `L5_SWAGGER_GENERATE_ALWAYS` to `true` in your `.env` file so that your documentation will automatically be generated. Make sure your settings in `config/l5-swagger.php` are complete.
-
-
-Configuration
-============
-### For versions >= 6
-You can publish L5-Swagger's config and view files into your project by running:
+Install L5-Swagger with Composer:
 
 ```bash
-$ php artisan vendor:publish --provider "L5Swagger\L5SwaggerServiceProvider"
-$ php artisan l5-swagger:generate
+composer require darkaonline/l5-swagger
 ```
 
-### For versions < 5.5
-- Run `php artisan l5-swagger:publish` to publish everything
-- Run `php artisan l5-swagger:publish-config` to publish configs (`config/l5-swagger.php`)
-- Run `php artisan l5-swagger:publish-assets` to publish swagger-ui to your public folder (`public/vendor/l5-swagger`)
-- Run `php artisan l5-swagger:publish-views` to publish views (`resources/views/vendor/l5-swagger`) - only for versions <= 4.0
-- Run `php artisan l5-swagger:generate` to generate docs
+The service provider is registered through Laravel's package discovery, so there is nothing to add to `config/app.php`.
+
+## Generating the documentation
+
+L5-Swagger builds the documentation from the [OpenAPI attributes](https://zircote.github.io/swagger-php/) of zircote/swagger-php in your code. By default, it scans the `app` directory. For an example, see [L5-Swagger's own test fixtures](https://github.com/DarkaOnLine/L5-Swagger/blob/master/tests/storage/annotations/OpenApi/L5SwaggerAnnotationsExampleInfo.php), or swagger-php's [petstore example](https://github.com/zircote/swagger-php/tree/master/docs/examples/specs/petstore).
+
+Once the attributes are in place, generate the documentation:
+
+```bash
+php artisan l5-swagger:generate
+```
+
+The documentation is then available at `/api/documentation`.
+
+During development, set `L5_SWAGGER_GENERATE_ALWAYS=true` in your `.env` file to regenerate the documentation on every request instead.
+
+## Configuration
+
+L5-Swagger works with its defaults. To change them, publish the config file and the views:
+
+```bash
+php artisan vendor:publish --provider "L5Swagger\L5SwaggerServiceProvider"
+```
+
+Every option is described on the [Configuration](https://github.com/DarkaOnLine/L5-Swagger/wiki/Configuration) page.
+
+**Note:** the documentation routes have no middleware by default, so the documentation is public. To restrict access in production, see `routes.middleware` on the [Configuration](https://github.com/DarkaOnLine/L5-Swagger/wiki/Configuration#routes) page.
+
+## Versions
+
+| L5-Swagger | Laravel | PHP | swagger-php |
+|:--|:--|:--|:--|
+| 11.x | 11.44+, 12.1+, 13 | 8.2+ | 6.3.1+ |
+| 10.x | 11.44+, 12.1+ | 8.2+ | 6 |
+| 9.x | 11, 12 | 8.2+ | 5 |
+| 8.x | 7, 8.40+, 9, 10, 11 | 7.2+ | 3.2+, 4 |
+| 7.x | 7 | 7.2+ | 2, 3 |
+| 6.x | 6 | 7.2+ | 2, 3 |
+| 5.8.x | 5.6 to 5.8 | 7.1.3+ | 2, 3 |
+| 4.x and older | 5.4 and older | 5.4+ | 2 |
+
+`composer require darkaonline/l5-swagger` installs the latest L5-Swagger that supports your Laravel version. To install an older one, add the version, for example `composer require "darkaonline/l5-swagger:^8.6"`.
+
+When moving to a new major version, see the [Migration Guides](https://github.com/DarkaOnLine/L5-Swagger/wiki/Migration-Guides) and the [Change Log](https://github.com/DarkaOnLine/L5-Swagger/wiki/Change-Log).
