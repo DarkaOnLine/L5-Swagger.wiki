@@ -50,4 +50,4 @@ Every option is described on the [Configuration](https://github.com/DarkaOnLine/
 
 `composer require darkaonline/l5-swagger` installs the latest L5-Swagger that supports your Laravel version. To install an older one, add the version, for example `composer require "darkaonline/l5-swagger:^8.6"`.
 
-When moving to a new major version, see the [Migration Guides](https://github.com/DarkaOnLine/L5-Swagger/wiki/Migration-Guides) and the [Change Log](https://github.com/DarkaOnLine/L5-Swagger/wiki/Change-Log).
+When moving to a new major version, see the [Migration Guides](https://github.com/DarkaOnLine/L5-Swagger/wiki/Migration-Guides) and the [Change Log](https://github.com/DarkaOnLine/L5-Swagger/releases).
