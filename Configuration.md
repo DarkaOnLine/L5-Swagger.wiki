@@ -232,3 +232,5 @@ class MyBuilderFactory implements CustomBuilderInterface
 The factory owns the whole build: the mode, augmenters and anything else the builder supports. L5-Swagger only sets `open_api_spec_version`, and adds `paths.base` as a server. The scan options `processors`, `analyser`, `analysis` and `default_processors_configuration` configure the generator, so they are not used with a builder.
 
 Setting `paths.base` with a builder needs zircote/swagger-php 6.12 or later.
+
+openapi-introspector ships a factory that builds the documentation from the application's routes, see [Related Projects](https://github.com/DarkaOnLine/L5-Swagger/wiki/Related-Projects#openapi-introspector).
