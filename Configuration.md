@@ -70,7 +70,7 @@ These are set per entry under `documentations`.
 
 ## Shared options
 
-These are set under `defaults`. Any of them can also be set in a documentation entry to override it there, with the exceptions listed under [Options read from one place only](#options-read-from-one-place-only).
+These are set under `defaults`. Any of them can also be set in a documentation entry to override it there, with the exception listed under [Options read from one place only](#options-read-from-one-place-only).
 
 ### Routes
 
@@ -102,6 +102,7 @@ These are set under `scanOptions`, and configure how swagger-php scans the sourc
 | Option | Default | Description |
 |:--|:--|:--|
 | `mode` | `classic` | swagger-php mode: `classic`, `hybrid` or `spec`, see [Modes](#modes).<br>:gear: `L5_SWAGGER_SCAN_MODE` |
+| `plugins` | `[]` | swagger-php plugins, see [Plugins](#plugins). |
 | `open_api_spec_version` | `3.0.0` | OpenAPI version of the generated document, for example `3.1.0`.<br>:gear: `L5_SWAGGER_OPEN_API_SPEC_VERSION` |
 | `pattern` | `*.php` | File name pattern of the files to scan. |
 | `exclude` | `[]` | Directories to leave out of the scan. If not empty, it replaces `paths.excludes`. |
@@ -142,7 +143,31 @@ The scan options apply differently per mode:
 
 The augmenters take their own keys, for example `['pathFilter' => ['tags' => ['/pets/']]]`. `php vendor/bin/openapi --mode hybrid -D` lists them. An unknown key is reported as a warning, which Laravel turns into an exception.
 
+swagger-php's warnings stop the build in every mode. Since L5-Swagger 11.4.0, its notices in `hybrid` and `spec`, for example about an unreferenced component being removed, go to Laravel's log instead. Before that, they failed the build too.
+
 With `builder_factory`, the factory sets the mode on its builder. Setting `scanOptions.mode` to anything but `classic` next to it is an error.
+
+### Plugins
+
+Added in L5-Swagger 11.4.0. `scanOptions.plugins` lists swagger-php plugins. A plugin is a package's own setup of the builder, so the config only names it: a class name, or a class name mapped to the plugin's settings. The plugins configure the builder in the order listed.
+
+```php
+'scanOptions' => [
+    'mode' => 'hybrid',
+    'plugins' => [
+        \Vendor\Package\SomePlugin::class,
+        \Vendor\Package\OtherPlugin::class => ['setting' => 'value'],
+    ],
+],
+```
+
+Plugins need:
+
+- zircote/swagger-php 7.3 or later.
+- `mode` set to `hybrid` or `spec`. Plugins do not run in classic mode.
+- No `builder_factory`. A factory adds plugins to its own builder.
+
+`default_processors_configuration` also reaches the augmenters a plugin adds. What a plugin can do is in swagger-php's [plugins section](https://zircote.github.io/swagger-php/guide/extension-points.html#plugins), and [Related Projects](https://github.com/DarkaOnLine/L5-Swagger/wiki/Related-Projects) lists packages that have one.
 
 ### Security definitions
 
@@ -183,11 +208,14 @@ The display and authorization settings are set under `ui`:
 
 ## Options read from one place only
 
-Most options can be set in `defaults` and overridden per documentation. These cannot:
+Most options can be set in `defaults` and overridden per documentation. `paths.views` cannot: it is read from `defaults` only, when the views are published, before any documentation is chosen.
 
-- **`ui.*`** is read from `defaults` only, so all documentations share one UI configuration. So is the check for an `oauth2` scheme that turns on PKCE: it looks at `defaults.securityDefinitions.securitySchemes`, not at a scheme a documentation adds.
-- **`paths.use_absolute_path` and `paths.swagger_ui_assets_path`** are read from the documentation entry only. Setting them in `defaults` has no effect.
-- **`paths.views`** is read from `defaults` only, when the views are published.
+Before L5-Swagger 11.4.0, three more were read from one place only:
+
+- **`ui.*`** was read from `defaults` only, and so was the check for an `oauth2` scheme that turns on PKCE.
+- **`paths.use_absolute_path` and `paths.swagger_ui_assets_path`** were read from the documentation entry only.
+
+A copy of the views published before 11.4.0 still reads `ui.*` from `defaults`. Publishing them again picks up the change, and replaces any edits made to the copy.
 
 ## Custom generator or builder
 

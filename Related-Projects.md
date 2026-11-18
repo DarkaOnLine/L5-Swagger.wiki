@@ -6,13 +6,26 @@ Projects that work with L5-Swagger.
 
 It also adds what a route's middleware and parameters imply: a 401 and security requirements behind `auth`, a 404 for a parameter bound to a model, and the input and 422 of a form request.
 
-It uses the `builder_factory` scan option, added in L5-Swagger 11.2.1:
-
 ```bash
 composer require radebatz/openapi-introspector
 ```
 
-In `config/l5-swagger.php`, under `defaults`:
+Its `RoutesPlugin` is a swagger-php plugin, so with L5-Swagger 11.4.0, swagger-php 7.3 and openapi-introspector 1.5 or later it goes in the [`plugins`](https://github.com/DarkaOnLine/L5-Swagger/wiki/Configuration#plugins) scan option. In `config/l5-swagger.php`, under `defaults`:
+
+```php
+'scanOptions' => [
+    'mode' => 'hybrid',
+    'plugins' => [
+        \Radebatz\OpenApi\Introspector\RoutesPlugin::class => [
+            \Radebatz\OpenApi\Introspector\Routing\Laravel\LaravelAdapter::class => [],
+        ],
+    ],
+],
+```
+
+A project using [spatie/laravel-data](https://github.com/spatie/laravel-data) adds `\Radebatz\OpenApi\Introspector\LaravelDataPlugin::class` to the same list, and its data objects become the schemas, request bodies and responses of the operations that use them. Before 1.5, the route plugin was called `IntrospectorPlugin`, and that name still works.
+
+With older versions, it uses the `builder_factory` scan option, added in L5-Swagger 11.2.1:
 
 ```php
 'scanOptions' => [
