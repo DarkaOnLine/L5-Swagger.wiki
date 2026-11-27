@@ -141,9 +141,12 @@ The scan options apply differently per mode:
 | `analyser`, `generator_factory` | Used for the classic attributes and docblock annotations; spec attributes are read without them. | Not used. |
 | `analysis` | An error. | An error. |
 
-The augmenters take their own keys, for example `['pathFilter' => ['tags' => ['/pets/']]]`. `php vendor/bin/openapi --mode hybrid -D` lists them. An unknown key is reported as a warning, which Laravel turns into an exception.
+The augmenters take their own keys, for example `['pathFilter' => ['tags' => ['/pets/']]]`. `php vendor/bin/openapi --mode hybrid -D` lists them.
 
-swagger-php's warnings stop the build in every mode. Since L5-Swagger 11.4.0, its notices in `hybrid` and `spec`, for example about an unreferenced component being removed, go to Laravel's log instead. Before that, they failed the build too.
+In `hybrid` and `spec`, what swagger-php reports is handled by its level:
+
+- Errors and warnings stop the build with an exception.
+- Notices and info go to Laravel's log.
 
 With `builder_factory`, the factory sets the mode on its builder. `scanOptions.mode` does not apply there.
 
@@ -163,7 +166,6 @@ Added in L5-Swagger 11.4.0. `scanOptions.plugins` lists swagger-php plugins. A p
 
 Plugins need:
 
-- zircote/swagger-php 7.3 or later.
 - `mode` set to `hybrid` or `spec`. Plugins do not run in classic mode.
 - No `builder_factory`. A factory adds plugins to its own builder.
 
@@ -258,7 +260,5 @@ class MyBuilderFactory implements CustomBuilderInterface
 ```
 
 The factory owns the whole build: the mode, augmenters and anything else the builder supports. L5-Swagger only sets `open_api_spec_version`, and adds `paths.base` as a server. The scan options `processors`, `analyser`, `analysis` and `default_processors_configuration` configure the generator, so they are not used with a builder.
-
-Setting `paths.base` with a builder needs zircote/swagger-php 6.12 or later.
 
 openapi-introspector ships a factory that builds the documentation from the application's routes, see [Related Projects](https://github.com/DarkaOnLine/L5-Swagger/wiki/Related-Projects#openapi-introspector).
