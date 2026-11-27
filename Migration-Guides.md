@@ -1,3 +1,41 @@
+Migrate from 11.0 to 12.0
+============
+
+## Breaking Changes
+
+### 1. Minimum versions
+
+- PHP: `^8.3` (previously `^8.2`)
+- Laravel: `^12.1` or `^13.0` (Laravel 11 is no longer supported)
+- swagger-php: `^7.3` (swagger-php 6 is no longer supported)
+- swagger-ui: `^5.29`
+- symfony/yaml: `^7.2` or `^8.0`
+
+**Action required:**
+- Upgrade PHP, Laravel and swagger-php if needed
+- Run `composer update darkaonline/l5-swagger`
+
+### 2. Default `mode` is now `hybrid`
+
+The default of the `mode` option changed from `classic` to `hybrid`. Classic attributes and annotations keep working, but the generated document can change as described in swagger-php's [v7 migration guide](https://zircote.github.io/swagger-php/guide/migrating-to-v7.html).
+
+In hybrid mode `analysis` is an error, and custom `processors` and `default_processors_configuration` apply as described for hybrid on the [Configuration](Configuration) page.
+
+**Action required:**
+- To keep the old behaviour set `mode` to `classic` in `config/l5-swagger.php` or use `L5_SWAGGER_SCAN_MODE=classic`
+- Otherwise, regenerate your docs and review the diff
+
+### 3. Typed constants in `L5Swagger\Generator`
+
+The class constants are now typed and the unused `AVAILABLE_SCAN_OPTIONS` constant is removed.
+
+**Action required:**
+- If you extend `Generator` and redeclare its constants, add the `string` type to them
+- Stop referencing `AVAILABLE_SCAN_OPTIONS` if you used it
+
+***
+
+
 Migrate from 9.0 to 10.0
 ============
 

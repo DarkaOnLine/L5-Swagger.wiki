@@ -101,7 +101,7 @@ These are set under `scanOptions`, and configure how swagger-php scans the sourc
 
 | Option | Default | Description |
 |:--|:--|:--|
-| `mode` | `classic` | swagger-php mode: `classic`, `hybrid` or `spec`, see [Modes](#modes).<br>:gear: `L5_SWAGGER_SCAN_MODE` |
+| `mode` | `hybrid` | swagger-php mode: `classic`, `hybrid` or `spec`, see [Modes](#modes).<br>:gear: `L5_SWAGGER_SCAN_MODE` |
 | `plugins` | `[]` | swagger-php plugins, see [Plugins](#plugins). |
 | `open_api_spec_version` | `3.0.0` | OpenAPI version of the generated document, for example `3.1.0`.<br>:gear: `L5_SWAGGER_OPEN_API_SPEC_VERSION` |
 | `pattern` | `*.php` | File name pattern of the files to scan. |
@@ -126,8 +126,8 @@ Each entry in `scanOptions.processors` is a processor class name or instance, wh
 
 Added in L5-Swagger 11.3.0. `scanOptions.mode` picks how swagger-php builds the document. swagger-php's [modes guide](https://zircote.github.io/swagger-php/guide/modes.html) describes each in full.
 
-- **`classic`** is the default. Classic attributes and docblock annotations go through swagger-php's processors, as in earlier versions of L5-Swagger.
-- **`hybrid`** reads classic attributes, docblock annotations and spec attributes, and builds the document through swagger-php's augmenters.
+- **`classic`** was the default before L5-Swagger 12.0. Classic attributes and docblock annotations go through swagger-php's processors, as in earlier versions of L5-Swagger.
+- **`hybrid`** is the default since L5-Swagger 12.0. It reads classic attributes, docblock annotations and spec attributes, and builds the document through swagger-php's augmenters.
 - **`spec`** reads spec attributes only.
 
 swagger-php 7 deprecates classic mode, and swagger-php 8 removes it. Hybrid is the way to try a project on the new pipeline without changing its attributes.
@@ -145,7 +145,7 @@ The augmenters take their own keys, for example `['pathFilter' => ['tags' => ['/
 
 swagger-php's warnings stop the build in every mode. Since L5-Swagger 11.4.0, its notices in `hybrid` and `spec`, for example about an unreferenced component being removed, go to Laravel's log instead. Before that, they failed the build too.
 
-With `builder_factory`, the factory sets the mode on its builder. Setting `scanOptions.mode` to anything but `classic` next to it is an error.
+With `builder_factory`, the factory sets the mode on its builder. `scanOptions.mode` does not apply there.
 
 ### Plugins
 
