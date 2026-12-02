@@ -39,7 +39,7 @@ Every option is described on the [Configuration](https://github.com/DarkaOnLine/
 
 | L5-Swagger | Laravel | PHP | swagger-php |
 |:--|:--|:--|:--|
-| 12.x | 12.1+, 13 | 8.3+ | 7.3+ |
+| 12.x | 12.1+, 13 | 8.3+ | 7.5+ |
 | 11.x | 11.44+, 12.1+, 13 | 8.2+ | 6.3.1+ |
 | 10.x | 11.44+, 12.1+ | 8.2+ | 6 |
 | 9.x | 11, 12 | 8.2+ | 5 |

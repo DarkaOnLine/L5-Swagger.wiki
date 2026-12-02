@@ -145,8 +145,8 @@ The augmenters take their own keys, for example `['pathFilter' => ['tags' => ['/
 
 In `hybrid` and `spec`, what swagger-php reports is handled by its level:
 
-- Errors and warnings stop the build with an exception.
-- Notices and info go to Laravel's log.
+- Errors stop the build with an exception.
+- Warnings, notices and info go to Laravel's log. Before 12.0.1, warnings stopped the build too.
 
 With `builder_factory`, the factory sets the mode on its builder. `scanOptions.mode` does not apply there.
 

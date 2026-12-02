@@ -7,7 +7,7 @@ Migrate from 11.0 to 12.0
 
 - PHP: `^8.3` (previously `^8.2`)
 - Laravel: `^12.1` or `^13.0` (Laravel 11 is no longer supported)
-- swagger-php: `^7.3` (swagger-php 6 is no longer supported)
+- swagger-php: `^7.5` since 12.0.1, `^7.3` in 12.0.0 (swagger-php 6 is no longer supported)
 - swagger-ui: `^5.29`
 - symfony/yaml: `^7.2` or `^8.0`
 
