@@ -35,6 +35,29 @@ With older versions, it uses the `builder_factory` scan option, added in L5-Swag
 
 How to choose the routes, map guards to security schemes and customise the factory is in the introspector's [L5-Swagger guide](https://github.com/DerManoMann/openapi-introspector/blob/main/docs/l5-swagger.md).
 
+## openapi-json-schema
+
+[openapi-json-schema](https://github.com/DerManoMann/openapi-json-schema) describes classes that have no OpenAPI attributes, such as DTOs or classes from another package, with the schema [symfony/json-schema](https://github.com/symfony/json-schema) generates for them. That schema comes from the property types and docblocks, and from serializer groups and validator constraints where `symfony/serializer` and `symfony/validator` are installed.
+
+**`symfony/json-schema` is experimental.** It ships with Symfony 8.2 and has no backwards compatibility promise yet, so openapi-json-schema is experimental too.
+
+```bash
+composer require radebatz/openapi-json-schema
+```
+
+Its `JsonSchemaPlugin` goes in the [`plugins`](https://github.com/DarkaOnLine/L5-Swagger/wiki/Configuration#plugins) scan option, with L5-Swagger 11.4.0 and swagger-php 7.4 or later. Plugins are not used in classic mode. In `config/l5-swagger.php`, under `defaults`:
+
+```php
+'scanOptions' => [
+    'mode' => 'hybrid',
+    'plugins' => [
+        \Radebatz\OpenApi\JsonSchema\JsonSchemaPlugin::class => [],
+    ],
+],
+```
+
+A class with attributes is still described by its attributes. The plugin's settings and how the classes come out are in the [README](https://github.com/DerManoMann/openapi-json-schema#readme).
+
 ## openapi-router
 
 [openapi-router](https://github.com/DerManoMann/openapi-router) registers the Laravel routes from the attributes that document them, so the routes and the documentation cannot drift apart. It is the other direction from openapi-introspector: the attributes come first, and the routes follow from them.
